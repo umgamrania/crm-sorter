@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pikorua CRM Leads Sorter</title>
-    <!-- Use Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Outfit:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
@@ -349,7 +348,8 @@
         }
 
         .stat-value.unclassified {
-            color: var(--primary);
+            color: #c084fc;
+            /* soft violet purple styling */
         }
 
         .stat-actions {
@@ -465,19 +465,17 @@
         }
 
         .multi-select-dropdown {
-            position: absolute;
-            top: calc(100% + 4px);
-            left: 0;
-            right: 0;
+            position: fixed;
             background: var(--modal-bg);
             border: 1px solid var(--glass-border);
             border-radius: 8px;
             max-height: 250px;
             overflow-y: auto;
-            z-index: 9999;
+            z-index: 99999;
             display: none;
             box-shadow: 0 16px 32px rgba(0, 0, 0, 0.9);
             padding: 0.5rem;
+            box-sizing: border-box;
         }
 
         .multi-select-dropdown.show {
@@ -641,14 +639,14 @@
         }
 
         .btn-warning {
-            background: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%);
+            background: linear-gradient(135deg, #3b0764 0%, #1e0334 100%);
             color: #ddd6fe;
             border: 1px solid rgba(139, 92, 246, 0.25);
-            box-shadow: 0 4px 12px rgba(91, 33, 182, 0.2);
+            box-shadow: 0 4px 12px rgba(59, 7, 100, 0.2);
         }
 
         .btn-warning:hover:not(:disabled) {
-            background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+            background: linear-gradient(135deg, #5b21b6 0%, #3b0764 100%);
             box-shadow: 0 6px 16px rgba(139, 92, 246, 0.35);
         }
 
@@ -717,7 +715,7 @@
         .modal {
             background: var(--modal-bg);
             width: 90%;
-            max-width: 600px;
+            max-width: 800px;
             max-height: 90vh;
             border-radius: 16px;
             border: 1px solid var(--glass-border);
@@ -884,18 +882,55 @@
             background: rgba(212, 178, 111, 0.02);
         }
 
-        /* Rules Styling */
-        .rule-row {
+        /* Rule Card Styling */
+        .rule-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .rule-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 0.5rem;
+        }
+
+        .rule-card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .conditions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .condition-row {
             display: flex;
             gap: 0.5rem;
             align-items: center;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 0.75rem;
-            border-radius: 8px;
-            border: 1px solid var(--glass-border);
         }
 
-        .rule-select-col,
+        .rule-col-container {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .rule-val-container {
+            flex: 1;
+            min-width: 0;
+        }
+
         .rule-select-cat {
             flex: 1;
             min-width: 0;
@@ -905,20 +940,43 @@
             padding: 0.5rem;
             color: white;
             font-family: 'Outfit', sans-serif;
+            height: 40px;
+            /* Aligns with search select btn height */
         }
 
-        .rule-select-col option,
         .rule-select-cat option {
             background: var(--modal-bg);
         }
 
-        .rule-val-container {
-            flex: 1.5;
-            min-width: 0;
-        }
-
         .rule-arrow {
             color: var(--text-muted);
+        }
+
+        /* Search input inside custom dropdown */
+        .dropdown-search-input {
+            width: 100%;
+            background: rgba(5, 5, 5, 0.65);
+            border: 1px solid var(--glass-border);
+            border-radius: 6px;
+            padding: 0.4rem 0.6rem;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+
+        .dropdown-search-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Upwards opening custom dropdown class */
+        .multi-select-dropdown.open-up {
+            top: auto;
+            bottom: calc(100% + 4px);
+            box-shadow: 0 -16px 32px rgba(0, 0, 0, 0.9);
         }
 
         /* Mobile & Tablet Responsiveness Styles */
@@ -1030,16 +1088,32 @@
                 width: 100% !important;
             }
 
-            .rule-row {
+            .rule-card {
+                padding: 1rem 0.75rem;
+            }
+
+            .rule-card-header {
                 flex-direction: column;
                 align-items: stretch;
                 gap: 0.75rem;
-                position: relative;
-                padding-bottom: 3.5rem;
-                /* Space for the absolute remove button */
             }
 
-            .rule-select-col,
+            .condition-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.5rem;
+                background: rgba(255, 255, 255, 0.02);
+                padding: 0.75rem 0.5rem;
+                border-radius: 6px;
+                border: 1px solid rgba(255, 255, 255, 0.04);
+            }
+
+            .condition-row>span {
+                display: none;
+                /* Hide the "=" symbol */
+            }
+
+            .rule-col-container,
             .rule-select-cat,
             .rule-val-container {
                 flex: none;
@@ -1049,24 +1123,12 @@
             .rule-arrow {
                 display: none;
             }
-
-            .rule-remove-btn {
-                position: absolute;
-                bottom: 0.75rem;
-                right: 0.75rem;
-                left: 0.75rem;
-                height: 38px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Top Premium Navbar -->
     <header class="app-header">
         <div class="header-logo">
             <span class="logo-icon">PK</span>
@@ -1083,13 +1145,11 @@
     <div class="container">
         <div class="glass-panel">
 
-            <!-- Welcome View (Hides automatically when status-area is visible) -->
             <div class="welcome-block">
                 <h1>CRM Leads Sorter</h1>
                 <p class="subtitle">Intelligently separate good and bad leads instantly.</p>
             </div>
 
-            <!-- Upload Area Box -->
             <div class="upload-area" id="upload-area">
                 <div class="upload-icon">📁</div>
                 <div class="upload-text" id="upload-text">Drag & Drop your Excel/CSV files here</div>
@@ -1103,10 +1163,8 @@
                 <span style="font-family: 'Outfit', sans-serif;">Processing leads...</span>
             </div>
 
-            <!-- Dashboard View -->
             <div class="status-area" id="status-area">
 
-                <!-- Left Sidebar: Datasets & Stats -->
                 <div class="sidebar-layout">
                     <div class="box-section">
                         <h3
@@ -1143,27 +1201,23 @@
                         <div class="stat-card">
                             <div class="stat-header-row">
                                 <span class="stat-dot info-dot"></span>
-                                <span class="stat-label">Majority Event</span>
+                                <span class="stat-label">Unclassified Leads</span>
                             </div>
-                            <div class="stat-value unclassified" id="majority-count"
-                                style="font-size: 2.2rem; margin-bottom: 0;">0</div>
-                            <div id="majority-reason"
-                                style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem; word-break: break-word; text-align: center; width: 100%;">
-                                None</div>
+                            <div class="stat-value unclassified" id="unclass-count">0</div>
+                            <div class="stat-actions">
+                                <button class="btn btn-warning" id="btn-dl-unclass">Download Unclassified</button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Workspace Layout: Preview & Columns -->
                 <div class="main-workspace-layout">
                     <div class="box-section">
                         <h3>Select Columns to Export</h3>
                         <div class="columns-grid" id="columns-grid">
-                            <!-- Checkboxes injected here -->
                         </div>
                     </div>
 
-                    <!-- Good Leads Preview Table -->
                     <div class="box-section">
                         <h3>Good Leads Preview</h3>
                         <div class="preview-table-container" id="preview-table-container">
@@ -1185,7 +1239,6 @@
         </div>
     </div>
 
-    <!-- Settings Modal -->
     <div class="modal-overlay" id="settings-modal">
         <div class="modal">
             <div class="modal-header">
@@ -1196,7 +1249,6 @@
                 <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0; margin-bottom: 0.5rem;">Create
                     rules to classify leads based on their column values. Rules are evaluated top to bottom.</p>
                 <div id="rules-container" style="display: flex; flex-direction: column; gap: 1rem;">
-                    <!-- Rules injected here -->
                 </div>
                 <button class="btn btn-secondary btn-sm" id="btn-add-rule"
                     style="align-self: flex-start; margin-top: 0.5rem;">+ Add Rule</button>
@@ -1265,7 +1317,19 @@
             const saved = localStorage.getItem('crmCategorizationRules');
             if (saved) {
                 try {
-                    categorizationRules = JSON.parse(saved);
+                    let parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        // Migrate rules from old flat format to new nested conditions AND format
+                        categorizationRules = parsed.map(rule => {
+                            if (rule.col) {
+                                return {
+                                    conditions: [{ col: rule.col, vals: rule.vals || [] }],
+                                    category: rule.category || "good"
+                                };
+                            }
+                            return rule;
+                        });
+                    }
                 } catch (e) { }
             }
         }
@@ -1285,6 +1349,7 @@
 
         function closeSettings() {
             modal.classList.remove('active');
+            closeAllDropdowns();
         }
 
         btnSettings.addEventListener('click', () => {
@@ -1300,12 +1365,19 @@
         btnCloseSettings.addEventListener('click', closeSettings);
 
         btnAddRule.addEventListener('click', () => {
-            tempRules.push({ col: "", vals: [], category: "good" });
+            tempRules.push({ conditions: [{ col: "", vals: [] }], category: "good" });
             renderRules();
         });
 
         btnSaveSettings.addEventListener('click', () => {
-            tempRules = tempRules.filter(r => r.col && r.vals && r.vals.length > 0);
+            // Filter out rules without conditions and clear empty conditions
+            tempRules = tempRules.map(rule => {
+                if (rule.conditions) {
+                    rule.conditions = rule.conditions.filter(c => c.col && c.vals && c.vals.length > 0);
+                }
+                return rule;
+            }).filter(rule => rule.conditions && rule.conditions.length > 0);
+
             categorizationRules = JSON.parse(JSON.stringify(tempRules));
             saveSettings();
             closeSettings();
@@ -1327,7 +1399,13 @@
         const importFileInput = document.getElementById('import-file-input');
 
         btnExportSettings.addEventListener('click', () => {
-            const tempToSave = tempRules.filter(r => r.col && r.vals && r.vals.length > 0);
+            const tempToSave = tempRules.map(rule => {
+                return {
+                    conditions: rule.conditions ? rule.conditions.filter(c => c.col && c.vals && c.vals.length > 0) : [],
+                    category: rule.category
+                };
+            }).filter(rule => rule.conditions.length > 0);
+
             const rules = tempToSave.length > 0 ? tempToSave : tempRules;
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(rules, null, 2));
             const dlAnchorElem = document.createElement('a');
@@ -1348,7 +1426,15 @@
                 try {
                     const importedRules = JSON.parse(event.target.result);
                     if (Array.isArray(importedRules)) {
-                        tempRules = importedRules;
+                        tempRules = importedRules.map(rule => {
+                            if (rule.col) {
+                                return {
+                                    conditions: [{ col: rule.col, vals: rule.vals || [] }],
+                                    category: rule.category || "good"
+                                };
+                            }
+                            return rule;
+                        });
                         renderRules();
                     } else {
                         alert("Invalid JSON format. Expected an array of rules.");
@@ -1361,92 +1447,149 @@
             reader.readAsText(file);
         });
 
-        function renderRules() {
-            const container = document.getElementById('rules-container');
-            container.innerHTML = '';
-
-            if (tempRules.length === 0) {
-                container.innerHTML = '<div style="font-size:0.9rem; color:var(--text-muted); font-style:italic;">No rules defined. All leads will be Bad.</div>';
-                return;
-            }
-
-            tempRules.forEach((rule, index) => {
-                const row = document.createElement('div');
-                row.className = 'rule-row';
-
-                // Column Select
-                const colSelect = document.createElement('select');
-                colSelect.className = 'rule-select-col';
-                colSelect.innerHTML = '<option value="">-- Column --</option>';
-                allColumns.forEach(col => {
-                    const opt = document.createElement('option');
-                    opt.value = col;
-                    opt.text = col;
-                    colSelect.appendChild(opt);
-                });
-                colSelect.value = rule.col || "";
-
-                // Value MultiSelect Container
-                const valContainer = document.createElement('div');
-                valContainer.className = 'rule-val-container';
-
-                let ms;
-                const initMultiSelect = () => {
-                    valContainer.innerHTML = '';
-                    if (colSelect.value) {
-                        const options = Array.from(uniqueValuesPerColumn[colSelect.value] || []).sort(naturalSort);
-                        rule.vals.forEach(v => {
-                            if (!options.includes(v)) options.push(v);
-                        });
-                        ms = createMultiSelect(options, rule.vals, (newVals) => {
-                            rule.vals = newVals;
-                        });
-                        valContainer.appendChild(ms.container);
-                    }
-                };
-
-                colSelect.addEventListener('change', () => {
-                    rule.col = colSelect.value;
-                    rule.vals = [];
-                    initMultiSelect();
-                });
-                initMultiSelect();
-
-                // Category Select
-                const catSelect = document.createElement('select');
-                catSelect.className = 'rule-select-cat';
-                catSelect.innerHTML = `
-                <option value="good">Good Lead</option>
-                <option value="bad">Bad Lead</option>
-            `;
-                catSelect.value = rule.category || "good";
-                catSelect.addEventListener('change', () => rule.category = catSelect.value);
-
-                // Remove Button
-                const removeBtn = document.createElement('button');
-                removeBtn.className = 'btn-remove-filter rule-remove-btn';
-                removeBtn.innerHTML = '&times;';
-                removeBtn.addEventListener('click', () => {
-                    tempRules.splice(index, 1);
-                    renderRules();
-                });
-
-                row.appendChild(colSelect);
-                row.appendChild(valContainer);
-
-                const arrow = document.createElement('span');
-                arrow.className = 'rule-arrow';
-                arrow.innerHTML = '&rarr;';
-                row.appendChild(arrow);
-
-                row.appendChild(catSelect);
-                row.appendChild(removeBtn);
-
-                container.appendChild(row);
+        function closeAllDropdowns() {
+            document.querySelectorAll('.multi-select-dropdown').forEach(d => {
+                d.classList.remove('show');
+                if (d.parentNode === document.body) {
+                    document.body.removeChild(d);
+                }
             });
         }
 
-        // --- MultiSelect Component ---
+        function createSearchableSelect(options, selectedValue, placeholder, onChange) {
+            const container = document.createElement('div');
+            container.className = 'multi-select-container';
+
+            const btn = document.createElement('div');
+            btn.className = 'multi-select-btn';
+
+            const textSpan = document.createElement('span');
+            textSpan.style.overflow = 'hidden';
+            textSpan.style.textOverflow = 'ellipsis';
+            textSpan.style.whiteSpace = 'nowrap';
+            textSpan.style.flex = '1';
+
+            const arrow = document.createElement('span');
+            arrow.innerHTML = '&#9662;';
+
+            btn.appendChild(textSpan);
+            btn.appendChild(arrow);
+
+            const dropdown = document.createElement('div');
+            dropdown.className = 'multi-select-dropdown';
+
+            // Search input
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.className = 'dropdown-search-input';
+            searchInput.placeholder = 'Search columns...';
+            dropdown.appendChild(searchInput);
+
+            const optionsContainer = document.createElement('div');
+            optionsContainer.style.maxHeight = '200px';
+            optionsContainer.style.overflowY = 'auto';
+            dropdown.appendChild(optionsContainer);
+
+            const updateText = () => {
+                if (!selectedValue) {
+                    textSpan.innerText = placeholder;
+                    textSpan.style.color = "var(--text-muted)";
+                } else {
+                    textSpan.innerText = selectedValue;
+                    textSpan.style.color = "white";
+                }
+            };
+            updateText();
+
+            const renderOptionsList = (filterText = '') => {
+                optionsContainer.innerHTML = '';
+                const filtered = options.filter(opt =>
+                    String(opt).toLowerCase().includes(filterText.toLowerCase())
+                );
+
+                if (filtered.length === 0) {
+                    const noResult = document.createElement('div');
+                    noResult.style.padding = '0.5rem 0.75rem';
+                    noResult.style.color = 'var(--text-muted)';
+                    noResult.style.fontSize = '0.85rem';
+                    noResult.innerText = 'No matches found';
+                    optionsContainer.appendChild(noResult);
+                    return;
+                }
+
+                filtered.forEach(opt => {
+                    const item = document.createElement('div');
+                    item.className = 'multi-select-option';
+                    item.innerText = opt === "" ? "(Empty)" : opt;
+                    if (opt === selectedValue) {
+                        item.style.color = 'var(--primary)';
+                        item.style.fontWeight = '600';
+                        item.style.background = 'rgba(212, 178, 111, 0.08)';
+                    }
+
+                    item.addEventListener('click', () => {
+                        selectedValue = opt;
+                        updateText();
+                        closeAllDropdowns();
+                        if (onChange) onChange(selectedValue);
+                    });
+
+                    optionsContainer.appendChild(item);
+                });
+            };
+
+            searchInput.addEventListener('input', (e) => {
+                renderOptionsList(e.target.value);
+            });
+
+            btn.addEventListener('click', (e) => {
+                const isOpen = dropdown.classList.contains('show');
+                closeAllDropdowns();
+
+                if (!isOpen) {
+                    document.body.appendChild(dropdown);
+                    dropdown.classList.add('show');
+
+                    // Position detection
+                    const rect = btn.getBoundingClientRect();
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.left = `${rect.left}px`;
+                    dropdown.style.width = `${rect.width}px`;
+                    dropdown.style.zIndex = '999999';
+
+                    const spaceBelow = window.innerHeight - rect.bottom;
+                    const dropdownHeight = 250;
+
+                    if (spaceBelow < dropdownHeight && rect.top > dropdownHeight) {
+                        dropdown.style.top = 'auto';
+                        dropdown.style.bottom = `${window.innerHeight - rect.top}px`;
+                    } else {
+                        dropdown.style.bottom = 'auto';
+                        dropdown.style.top = `${rect.bottom}px`;
+                    }
+
+                    searchInput.value = '';
+                    renderOptionsList();
+                    setTimeout(() => searchInput.focus(), 50);
+                }
+                e.stopPropagation();
+            });
+
+            dropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            container.appendChild(btn);
+
+            return {
+                container,
+                setValue: (val) => {
+                    selectedValue = val;
+                    updateText();
+                }
+            };
+        }
+
         function createMultiSelect(options, selectedValues, onChange) {
             const container = document.createElement('div');
             container.className = 'multi-select-container';
@@ -1469,6 +1612,18 @@
             const dropdown = document.createElement('div');
             dropdown.className = 'multi-select-dropdown';
 
+            // Search input
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.className = 'dropdown-search-input';
+            searchInput.placeholder = 'Search values...';
+            dropdown.appendChild(searchInput);
+
+            const optionsContainer = document.createElement('div');
+            optionsContainer.style.maxHeight = '180px';
+            optionsContainer.style.overflowY = 'auto';
+            dropdown.appendChild(optionsContainer);
+
             const updateText = () => {
                 if (selectedValues.length === 0) {
                     textSpan.innerText = "-- Select Values --";
@@ -1480,35 +1635,81 @@
             };
             updateText();
 
-            options.forEach(opt => {
-                const lbl = document.createElement('label');
-                lbl.className = 'multi-select-option';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.value = opt;
-                cb.checked = selectedValues.includes(opt);
+            const renderOptionsList = (filterText = '') => {
+                optionsContainer.innerHTML = '';
+                const filtered = options.filter(opt =>
+                    String(opt).toLowerCase().includes(filterText.toLowerCase())
+                );
 
-                cb.addEventListener('change', (e) => {
-                    if (e.target.checked) {
-                        if (!selectedValues.includes(opt)) selectedValues.push(opt);
-                    } else {
-                        const idx = selectedValues.indexOf(opt);
-                        if (idx > -1) selectedValues.splice(idx, 1);
-                    }
-                    updateText();
-                    if (onChange) onChange(selectedValues);
+                if (filtered.length === 0) {
+                    const noResult = document.createElement('div');
+                    noResult.style.padding = '0.5rem 0.75rem';
+                    noResult.style.color = 'var(--text-muted)';
+                    noResult.style.fontSize = '0.85rem';
+                    noResult.innerText = 'No matches found';
+                    optionsContainer.appendChild(noResult);
+                    return;
+                }
+
+                filtered.forEach(opt => {
+                    const lbl = document.createElement('label');
+                    lbl.className = 'multi-select-option';
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.value = opt;
+                    cb.checked = selectedValues.includes(opt);
+
+                    cb.addEventListener('change', (e) => {
+                        if (e.target.checked) {
+                            if (!selectedValues.includes(opt)) selectedValues.push(opt);
+                        } else {
+                            const idx = selectedValues.indexOf(opt);
+                            if (idx > -1) selectedValues.splice(idx, 1);
+                        }
+                        updateText();
+                        if (onChange) onChange(selectedValues);
+                    });
+
+                    lbl.appendChild(cb);
+                    lbl.appendChild(document.createTextNode(opt === "" ? "(Empty)" : opt));
+                    optionsContainer.appendChild(lbl);
                 });
+            };
 
-                lbl.appendChild(cb);
-                lbl.appendChild(document.createTextNode(opt === "" ? "(Empty)" : opt));
-                dropdown.appendChild(lbl);
+            searchInput.addEventListener('input', (e) => {
+                renderOptionsList(e.target.value);
             });
 
             btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.multi-select-dropdown').forEach(d => {
-                    if (d !== dropdown) d.classList.remove('show');
-                });
-                dropdown.classList.toggle('show');
+                const isOpen = dropdown.classList.contains('show');
+                closeAllDropdowns();
+
+                if (!isOpen) {
+                    document.body.appendChild(dropdown);
+                    dropdown.classList.add('show');
+
+                    // Position detection
+                    const rect = btn.getBoundingClientRect();
+                    dropdown.style.position = 'fixed';
+                    dropdown.style.left = `${rect.left}px`;
+                    dropdown.style.width = `${rect.width}px`;
+                    dropdown.style.zIndex = '999999';
+
+                    const spaceBelow = window.innerHeight - rect.bottom;
+                    const dropdownHeight = 250;
+
+                    if (spaceBelow < dropdownHeight && rect.top > dropdownHeight) {
+                        dropdown.style.top = 'auto';
+                        dropdown.style.bottom = `${window.innerHeight - rect.top}px`;
+                    } else {
+                        dropdown.style.bottom = 'auto';
+                        dropdown.style.top = `${rect.bottom}px`;
+                    }
+
+                    searchInput.value = '';
+                    renderOptionsList();
+                    setTimeout(() => searchInput.focus(), 50);
+                }
                 e.stopPropagation();
             });
 
@@ -1517,14 +1718,167 @@
             });
 
             container.appendChild(btn);
-            container.appendChild(dropdown);
 
             return { container };
         }
 
-        document.addEventListener('click', () => {
-            document.querySelectorAll('.multi-select-dropdown').forEach(d => d.classList.remove('show'));
+        function renderRules() {
+            const container = document.getElementById('rules-container');
+            container.innerHTML = '';
+
+            if (tempRules.length === 0) {
+                container.innerHTML = '<div style="font-size:0.9rem; color:var(--text-muted); font-style:italic;">No rules defined. All leads will be Unclassified.</div>';
+                return;
+            }
+
+            tempRules.forEach((rule, ruleIndex) => {
+                const ruleCard = document.createElement('div');
+                ruleCard.className = 'rule-card';
+
+                // Header row
+                const header = document.createElement('div');
+                header.className = 'rule-card-header';
+
+                const title = document.createElement('span');
+                title.className = 'rule-card-title';
+                title.innerText = `Rule #${ruleIndex + 1}`;
+
+                const headerActions = document.createElement('div');
+                headerActions.style.display = 'flex';
+                headerActions.style.gap = '0.75rem';
+                headerActions.style.alignItems = 'center';
+
+                const classifyLabel = document.createElement('span');
+                classifyLabel.innerText = 'Classify as:';
+                classifyLabel.style.fontSize = '0.85rem';
+                classifyLabel.style.color = 'var(--text-muted)';
+
+                const catSelect = document.createElement('select');
+                catSelect.className = 'rule-select-cat';
+                catSelect.style.height = '36px';
+                catSelect.style.padding = '0.25rem 0.5rem';
+                catSelect.innerHTML = `
+                    <option value="good">Good Lead</option>
+                    <option value="bad">Bad Lead</option>
+                    <option value="unclassified">Unclassified Lead</option>
+                `;
+                catSelect.value = rule.category || "good";
+                catSelect.addEventListener('change', () => rule.category = catSelect.value);
+
+                const deleteRuleBtn = document.createElement('button');
+                deleteRuleBtn.className = 'btn-remove-filter';
+                deleteRuleBtn.style.padding = '0 0.5rem';
+                deleteRuleBtn.style.height = '36px';
+                deleteRuleBtn.innerHTML = '&times;';
+                deleteRuleBtn.addEventListener('click', () => {
+                    tempRules.splice(ruleIndex, 1);
+                    renderRules();
+                });
+
+                headerActions.appendChild(classifyLabel);
+                headerActions.appendChild(catSelect);
+                headerActions.appendChild(deleteRuleBtn);
+
+                header.appendChild(title);
+                header.appendChild(headerActions);
+                ruleCard.appendChild(header);
+
+                // Conditions container
+                const conditionsContainer = document.createElement('div');
+                conditionsContainer.className = 'conditions-container';
+
+                if (!rule.conditions || rule.conditions.length === 0) {
+                    rule.conditions = [{ col: "", vals: [] }];
+                }
+
+                rule.conditions.forEach((cond, condIndex) => {
+                    const row = document.createElement('div');
+                    row.className = 'condition-row';
+
+                    // Column Select
+                    const colContainer = document.createElement('div');
+                    colContainer.className = 'rule-col-container';
+                    const colSelect = createSearchableSelect(allColumns, cond.col, "-- Column --", (selectedCol) => {
+                        cond.col = selectedCol;
+                        cond.vals = [];
+                        initMultiSelect();
+                    });
+                    colContainer.appendChild(colSelect.container);
+
+                    // Value Select
+                    const valContainer = document.createElement('div');
+                    valContainer.className = 'rule-val-container';
+
+                    let ms;
+                    const initMultiSelect = () => {
+                        valContainer.innerHTML = '';
+                        if (cond.col) {
+                            const options = Array.from(uniqueValuesPerColumn[cond.col] || []).sort(naturalSort);
+                            cond.vals.forEach(v => {
+                                if (!options.includes(v)) options.push(v);
+                            });
+                            ms = createMultiSelect(options, cond.vals, (newVals) => {
+                                cond.vals = newVals;
+                            });
+                            valContainer.appendChild(ms.container);
+                        }
+                    };
+                    initMultiSelect();
+
+                    // Remove Condition Button
+                    const removeCondBtn = document.createElement('button');
+                    removeCondBtn.className = 'btn-remove-filter';
+                    removeCondBtn.style.padding = '0 0.5rem';
+                    removeCondBtn.style.height = '40px';
+                    removeCondBtn.innerHTML = '&times;';
+                    removeCondBtn.addEventListener('click', () => {
+                        rule.conditions.splice(condIndex, 1);
+                        renderRules();
+                    });
+
+                    row.appendChild(colContainer);
+
+                    const equals = document.createElement('span');
+                    equals.innerHTML = '=';
+                    equals.style.color = 'var(--text-muted)';
+                    row.appendChild(equals);
+
+                    row.appendChild(valContainer);
+                    row.appendChild(removeCondBtn);
+
+                    conditionsContainer.appendChild(row);
+                });
+
+                ruleCard.appendChild(conditionsContainer);
+
+                // Add Condition Button
+                const addCondBtn = document.createElement('button');
+                addCondBtn.className = 'btn btn-secondary btn-sm';
+                addCondBtn.style.alignSelf = 'flex-start';
+                addCondBtn.style.marginTop = '0.25rem';
+                addCondBtn.innerText = '+ Add Condition (AND)';
+                addCondBtn.addEventListener('click', () => {
+                    rule.conditions.push({ col: "", vals: [] });
+                    renderRules();
+                });
+
+                ruleCard.appendChild(addCondBtn);
+                container.appendChild(ruleCard);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.multi-select-container') && !e.target.closest('.multi-select-dropdown')) {
+                closeAllDropdowns();
+            }
         });
+
+        window.addEventListener('scroll', (e) => {
+            if (e.target && e.target.closest && e.target.closest('.multi-select-dropdown')) {
+                return;
+            }
+            closeAllDropdowns();
+        }, true);
 
         // --- Core Logic ---
         function _parse_budget_cr(raw) {
@@ -1553,33 +1907,40 @@
         }
 
         function _categorise(row) {
-            const ruleCols = [];
             for (const rule of categorizationRules) {
-                if (!rule.col || !rule.vals || rule.vals.length === 0) continue;
-                if (!ruleCols.includes(rule.col)) ruleCols.push(rule.col);
+                if (!rule.conditions || rule.conditions.length === 0) continue;
 
-                let val = String(row[rule.col] || "");
-                if (rule.col.toLowerCase().replace(/[^a-z]/g, '') === 'budget' && row['__budget_range']) {
-                    val = row['__budget_range'];
+                let ruleMatches = true;
+                const matchedDetails = [];
+
+                for (const cond of rule.conditions) {
+                    if (!cond.col || !cond.vals || cond.vals.length === 0) {
+                        ruleMatches = false;
+                        break;
+                    }
+
+                    let val = String(row[cond.col] || "");
+                    if (cond.col.toLowerCase().replace(/[^a-z]/g, '') === 'budget' && row['__budget_range']) {
+                        val = row['__budget_range'];
+                    }
+
+                    if (!cond.vals.includes(val)) {
+                        ruleMatches = false;
+                        break;
+                    }
+                    matchedDetails.push(`${cond.col}="${val}"`);
                 }
-                if (rule.vals.includes(val)) {
-                    return { category: rule.category, reason: `Rule: ${rule.col} = ${val}` };
+
+                if (ruleMatches) {
+                    return {
+                        category: rule.category,
+                        reason: `Rule: ${matchedDetails.join(' AND ')}`
+                    };
                 }
             }
 
             let unclassReason = "Unclassified (Default fallback)";
-            if (ruleCols.length > 0) {
-                const failedVals = ruleCols.map(col => {
-                    let val = String(row[col] || "");
-                    if (col.toLowerCase().replace(/[^a-z]/g, '') === 'budget' && row['__budget_range']) {
-                        val = row['__budget_range'];
-                    }
-                    return `${col}="${val}"`;
-                });
-                unclassReason = `Unclassified (${failedVals.join(', ')})`;
-            }
-
-            return { category: "bad", reason: unclassReason };
+            return { category: "unclassified", reason: unclassReason };
         }
 
         function categoriseRows(rows) {
@@ -1611,12 +1972,14 @@
 
         const goodCount = document.getElementById('good-count');
         const badCount = document.getElementById('bad-count');
+        const unclassCount = document.getElementById('unclass-count');
         const totalCount = document.getElementById('total-count');
         const totalOrigCount = document.getElementById('total-original-count');
 
         const btnDlGood = document.getElementById('btn-dl-good');
         const btnDlMeta = document.getElementById('btn-dl-meta');
         const btnDlBad = document.getElementById('btn-dl-bad');
+        const btnDlUnclass = document.getElementById('btn-dl-unclass');
         const btnReset = document.getElementById('btn-reset');
 
         const datasetSelector = document.getElementById('dataset-selector');
@@ -1660,6 +2023,7 @@
         btnDlGood.addEventListener('click', () => downloadExcel(processedGood, "good_leads_" + sanitizeFilename(datasets[activeDatasetIndex]?.name) + ".xlsx"));
         btnDlMeta.addEventListener('click', () => downloadMetaAudience(processedGood, "meta_audience_" + sanitizeFilename(datasets[activeDatasetIndex]?.name) + ".csv"));
         btnDlBad.addEventListener('click', () => downloadExcel(processedBad, "bad_leads_" + sanitizeFilename(datasets[activeDatasetIndex]?.name) + ".xlsx"));
+        btnDlUnclass.addEventListener('click', () => downloadExcel(processedUnclass, "unclassified_leads_" + sanitizeFilename(datasets[activeDatasetIndex]?.name) + ".xlsx"));
 
         datasetSelector.addEventListener('change', () => {
             selectDataset(parseInt(datasetSelector.value));
@@ -1684,41 +2048,17 @@
 
             processedGood = deduplicatedSet.filter(r => r.__category === "good");
             processedBad = deduplicatedSet.filter(r => r.__category === "bad");
-
-            const reasonCounts = {};
-            deduplicatedSet.forEach(r => {
-                const reason = r.__reason || "Unknown";
-                reasonCounts[reason] = (reasonCounts[reason] || 0) + 1;
-            });
-
-            let topReason = null;
-            let maxCount = 0;
-            for (const [reason, count] of Object.entries(reasonCounts)) {
-                if (count > maxCount) {
-                    maxCount = count;
-                    topReason = reason;
-                }
-            }
-
-            const majorityReasonDiv = document.getElementById('majority-reason');
-            const majorityCountDiv = document.getElementById('majority-count');
-            if (majorityReasonDiv && majorityCountDiv) {
-                if (topReason && deduplicatedSet.length > 0) {
-                    majorityCountDiv.innerText = maxCount.toLocaleString();
-                    majorityReasonDiv.innerText = topReason;
-                } else {
-                    majorityCountDiv.innerText = "0";
-                    majorityReasonDiv.innerText = "None";
-                }
-            }
+            processedUnclass = deduplicatedSet.filter(r => r.__category === "unclassified");
 
             goodCount.innerText = processedGood.length.toLocaleString();
             badCount.innerText = processedBad.length.toLocaleString();
+            unclassCount.innerText = processedUnclass.length.toLocaleString();
             totalCount.innerText = deduplicatedSet.length.toLocaleString();
 
             btnDlGood.disabled = processedGood.length === 0;
             btnDlMeta.disabled = processedGood.length === 0;
             btnDlBad.disabled = processedBad.length === 0;
+            btnDlUnclass.disabled = processedUnclass.length === 0;
 
             updatePreviewTable();
         }
